@@ -1,0 +1,43 @@
+/* Motiva Sans by Plau, licensed web font. Served from fonts.quakbar.com.
+   Do not put the .woff2 files in the public site repo.
+
+   On your own computer (opened as a file, or from localhost) fonts.quakbar.com refuses the request, so there each
+   page loads fonts-local.css instead of this file, which uses the copies in assets/fonts/ (the <script> at the top
+   of each page chooses). Trying fonts.quakbar.com first and then the local copy made every page start in Arial
+   and then jump to Motiva while the refused request came back. */
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("https://fonts.quakbar.com/motiva-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("https://fonts.quakbar.com/motiva-sans-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("https://fonts.quakbar.com/motiva-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("https://fonts.quakbar.com/motiva-sans-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+}

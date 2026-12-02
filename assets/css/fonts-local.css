@@ -1,0 +1,39 @@
+/* Motiva Sans from the copies in assets/fonts/, for working on the site on your own computer only.
+   Pages load this file instead of fonts.css only when opened as a file or from localhost, so fonts.quakbar.com
+   is never asked. The .woff2 files are kept out of the repo by .gitignore. */
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("../fonts/MotivaSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("../fonts/MotivaSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("../fonts/MotivaSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Motiva Sans";
+  src: url("../fonts/MotivaSans-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+}

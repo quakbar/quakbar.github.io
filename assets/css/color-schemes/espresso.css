@@ -1,0 +1,32 @@
+/* EXPERIMENTAL "Espresso" scheme (Lorem Ipsum IV): dark brown, cream text, terracotta titles, mustard links.
+   Applies to a page whose <body> has class="espresso"; the navbar and sidebar keep the site's colours. */
+body.espresso { background: #17110d; }                                         /* article background: dark brown */
+.espresso .doc { color: #ece2d4; }                                             /* body text: cream */
+.espresso .doc b, .espresso .doc strong { color: #fff8ee; }                    /* bold words */
+.espresso .doc .title, .espresso .doc .body h2 { color: #fff8ee; }             /* title and section headings */
+.espresso .doc .body > ol > li > b,
+.espresso .doc .body > ol > li > h4:first-child { color: #d9673f; }            /* paragraph titles: terracotta */
+.espresso .doc .body ol ol > li > b,
+.espresso .doc .body ol ol > li > h4:first-child { color: #d39a5c; }           /* (a), (b): caramel */
+.espresso .doc .body ol ol ol > li > b,
+.espresso .doc .body ol ol ol > li > h4:first-child { color: #b88f6b; }        /* i., ii.: tan */
+.espresso .doc .crumbs,
+.espresso .doc .body .footnotes,
+.espresso .doc .body figcaption { color: #a9998a; }                            /* citation, footnotes, captions: warm grey */
+.espresso .doc a { color: #e3b94f; }                                           /* links and footnote markers: mustard */
+.espresso .doc a:hover { color: #fff; }
+.espresso .doc .rule { background: #3a2c21; }                                  /* lines: coffee */
+.espresso .doc .body h2 { border-bottom-color: #3a2c21; }
+.espresso .doc .body .footnotes { border-top-color: #3a2c21; }
+.espresso .doc ::selection { background: #4a3626; }                            /* selected text: a lighter coffee */
+.espresso .doc .doc-tags a { background: #2a2018; color: #ece2d4; }            /* tag boxes */
+.espresso .doc .doc-tags a:hover { background: #3a2c21; color: #fff; }
+.espresso .doc .doc-tags .doc-hash { color: #8c6b4f; }                         /* the #: quiet brown */
+.espresso .doc .doc-tags a:hover .doc-hash { color: #d39a5c; }
+.espresso .doc .doc-tags a.doc-more { background: none; color: #a9998a; }
+.espresso .doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+.espresso .fn-pop { background: #221a14; border-color: #4a3626; color: #ece2d4; }   /* footnote popups */
+.espresso .fn-pop .fn-pop-l, .espresso .fn-pop a { color: #e3b94f; }
+.espresso .fn-pop a:hover { color: #fff; }
+.espresso .fn-pop::after { border-top-color: #4a3626; }
+.espresso .fn-pop.fn-below::after { border-top-color: transparent; border-bottom-color: #4a3626; }

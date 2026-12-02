@@ -1,0 +1,188 @@
+/* Document page style copied from the Steam-style site (its assets/css/style.css, "document" part onward).
+   Every rule is limited to <main class="doc">, so it only affects pages that use it (the Mearsheimer page). */
+
+/* ---------- document ---------- */
+.doc {
+  flex: 1;                                    /* fills the space beside the sidebar and strip */
+  min-width: 0;
+  max-width: 1000px;                          /* (doc.css) */
+  box-sizing: content-box;
+  padding: 24px 24px;                         /* (doc.css) */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.doc a { color: #4699C9; }                    /* (doc.css) */
+.doc a:hover { color: #fff; }
+.doc b, .doc strong { font-weight: 700; color: #dddddd; }
+
+.doc .title {
+  margin-top: 0;
+  font-size: 34px;                            /* (doc.css) */
+  color: #e6e6e6;                             /* (doc.css) */
+  font-weight: 400;                           /* (doc.css) */
+  line-height: 46px;
+  margin-bottom: 6px;
+}
+
+.doc .crumbs {
+  margin: 2px 0 5px;                          /* (doc.css) */
+  font-size: 13px;
+  line-height: 16px;
+  color: #8f98a0;
+}
+
+.doc .rule {
+  height: 1px;
+  background: #45474d;
+  margin-top: 6px;
+  margin-bottom: 12px;                        /* (doc.css) */
+}
+
+.doc .body { line-height: 18px; padding-top: 1px; }
+
+/* section heading, values from doc.css (h2.bb_section) except the weight */
+.doc .body h2 {
+  margin: 40px 0 6px;                         /* (doc.css) */
+  line-height: 1.5em;                         /* (doc.css) */
+  font-size: 22px;                            /* (doc.css) */
+  font-weight: 400;                           /* doc.css says 300, but the CDN light weight renders too thin */
+  color: white;                               /* (doc.css) */
+  border-bottom: 1px solid rgba(255,255,255,0.2);   /* (doc.css) */
+}
+
+.doc .body h3 {
+  margin: 20px 0 4px;                         /* (doc.css) */
+  padding-top: 5px;                           /* (doc.css) */
+  line-height: 1.5em;                         /* (doc.css) */
+  font-size: 18px;                            /* (doc.css) */
+  font-weight: 400;                           /* doc.css says 300, but the CDN light weight renders too thin */
+  color: #dde0e4;                             /* (doc.css) */
+}
+
+.doc .body ul {
+  margin: 0;
+  padding-left: 40px;                         /* (doc.css) */
+}
+.doc .body ul li {
+  list-style-type: square;                    /* (doc.css) */
+  margin-top: 8px;                            /* (doc.css) */
+  line-height: 19px;
+}
+
+/* ---------- additions for the notes page ---------- */
+@counter-style paren-alpha {
+  system: extends lower-alpha;
+  prefix: "(";
+  suffix: ") ";
+}
+
+.doc .body ol {
+  margin: 0;
+  padding-left: 40px;                         /* (doc.css) */
+}
+.doc .body ol li {
+  margin-top: 8px;                            /* (doc.css) */
+  line-height: 19px;
+}
+.doc .body ol ol {
+  list-style-type: lower-alpha;               /* fallback for older browsers */
+  list-style-type: paren-alpha;               /* (a), (b), (c) */
+}
+
+/* titles of the first-level numbered items, in Steam's h3 blue */
+.doc .body > ol > li > b,
+.doc .body > ol > li > h4:first-child { color: #67c1f5; }      /* (doc.css) point titles, whether written as <b> or <h4> */
+
+.doc .body p { margin: 18px 0; }
+
+.doc .body sup {
+  font-size: 10px;
+  line-height: 0;
+}
+
+/* h4: just bold text at the size of the body text (a small label, not a section) */
+.doc .body h4 { font-size: 1em; font-weight: 700; color: #dddddd; line-height: inherit; margin: 1em 0 0.2em; }
+
+/* ---------- article parts used by the notes copied from the other site ---------- */
+.doc .body li > h4:first-child { display: inline; margin: 0; }          /* a point's bold lead-in runs into its text */
+.doc .body li ol, .doc .body li ul { margin: 0.6em 0; }                     /* a list inside a point */
+.doc .body ol ol ol { list-style-type: lower-roman; }
+.doc .body sup a { text-decoration: none; }
+.doc .body figure.diagram { margin: 1em 0 1.2em; text-align: center; color: #afb4b6; }   /* lines and letters in the body text colour */
+.doc .body figure.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; font-family: inherit; }
+.doc .body figcaption { max-width: 520px; margin: 6px auto 0; font-size: 12px; line-height: 1.4; color: #8b929a; }
+.doc .body .footnotes { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid #45474d; font-size: 12px; line-height: 1.5; color: #8b929a; }
+.doc .body .footnotes p { margin: 0 0 0.5em; position: relative; padding-left: 2.1em; }   /* hanging footnotes, like LaTeX; room for wide letters like [m] and [w] */
+.doc .body .footnotes p > a:first-child { position: absolute; left: 0; }
+.doc .body .footnotes a { text-decoration: none; }
+
+/* title: the title alone (papers without quote marks, books in italics); the author's full name and the year start the citation line:
+   <h1 class="title">Title</h1> <div class="crumbs">Author Name. Year. <i>Journal</i>, …</div> */
+
+/* the note's tags under the citation (added by sidebar.js from data/notes.js): small grey boxes, centred between
+   the citation's letters and the line; 14px boxes leave 2px above the letters and 3px below */
+.doc .doc-tags { font-size: 12px; line-height: 14px; margin: 5.5px 0 9px; }   /* 9px from the citation's letters and 9px to the line (the top margin merges with the citation's 5px) */
+.doc .doc-tags a { display: inline-block; background: #2c3038; color: #afb4b6; padding: 0 4px; margin-right: 4px; text-decoration: none; }
+.doc .doc-tags a[hidden] { display: none; }
+.doc .doc-tags a:hover { background: #3d4450; color: #fff; }
+.doc .doc-tags .doc-hash { color: #6b7179; margin-right: 1px; }   /* the # dimmer than the word, as in the sidebar's Tag tab */
+.doc .doc-tags a:hover .doc-hash { color: #8b929a; }
+.doc .doc-tags a.doc-more { background: none; color: #8f98a0; padding: 0 2px; }   /* "+5 more": plain grey, no box */
+.doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+
+/* the note's first paragraph or list starts right under the line (12px), like a note that starts with plain text;
+   before, a first <p> added its 18px top margin (31px in all) and a first list its 8px item margin (21px) */
+.doc .body > :first-child { margin-top: 0; }
+.doc .body > ol:first-child > li:first-child, .doc .body > ul:first-child > li:first-child { margin-top: 0; }
+
+/* the citation line is filled in by sidebar.js from data/notes.js; its height is kept while it is empty so nothing moves */
+.doc .crumbs:empty { min-height: 16px; }
+
+/* the author, year, journal and publisher in the citation line: links that search the sidebar; grey like the rest of the line until hovered */
+.doc .crumbs a.cite-f { color: inherit; text-decoration: none; }
+.doc .crumbs a.cite-f:hover { color: #fff; }
+
+/* the table of notes on notes.html (built by assets/js/notes-list.js), styled like Steam's documentation tables:
+   a grey header, rows in two alternating shades, 2px gaps; 14px text like the articles, 28px rows */
+.doc .notes-table { width: calc(100% + 4px); margin: 0 -2px; border-collapse: separate; border-spacing: 2px; font-size: 13.5px; line-height: 18px; }
+.doc .notes-table th { background: #4f5155; color: #e5e5e5; font-weight: 400; text-align: left; padding: 5px 8px; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.doc .notes-table th .nt-ar { display: inline-block; width: 10px; margin-right: 6px; font-size: 10px; line-height: 0; opacity: .7; }   /* the sort arrow, before the heading */
+.doc .notes-table th .nt-ar:empty { display: none; }   /* other headings line up with their column */
+/* fixed column widths, so sorting or searching never changes them; the title column takes the rest */
+.doc .notes-table { table-layout: fixed; }
+.doc .notes-table .nt-c-au { width: 120px; }   /* narrowed by notes-list.js to fit the longest name */
+.doc .notes-table .nt-c-y { width: 64px; }   /* likewise */
+.doc .notes-table .nt-c-w { width: 28%; }
+.doc .notes-table td { overflow-wrap: anywhere; }
+.doc .notes-table td { padding: 5px 8px; color: #afb4b6; vertical-align: top; }   /* the article text grey */
+.doc .notes-table tbody tr:nth-child(odd) td { background: #23252a; }
+.doc .notes-table tbody tr:nth-child(even) td { background: #1e2026; }
+.doc .notes-table tbody tr:not(:has(.nt-none)) { cursor: pointer; }   /* a row is one link to its note */
+.doc .notes-table tbody tr:not(:has(.nt-none)):hover td, .doc .notes-table tbody tr:hover td a { background: #2a2d33; color: #fff; }   /* the whole row lights up */
+.doc .notes-table .nt-au, .doc .notes-table .nt-y { white-space: nowrap; }
+.doc .notes-table .nt-t a { color: inherit; text-decoration: none; }   /* the same grey as the other cells */
+.doc .notes-table .nt-none { color: #8f98a0; }
+.doc .notes-table mark.sb-hit { background: none; color: #fff; text-decoration: underline #1a9fff; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+
+/* ---------- footnote popups (sidebar.js): a footnote's text above its marker, with a pointer down to it ---------- */
+.fn-pop {
+  position: absolute; z-index: 20;
+  max-width: 400px; padding: 4px 8px;
+  background: #1e2128; border: 1px solid #3d4450; color: #c7cbd0;
+  font-size: 12px; line-height: 1.45;          /* the footnotes' own size */
+}
+.fn-pop[hidden] { display: none; }
+.fn-pop .fn-pop-l { color: #4699C9; margin-right: 2px; }
+.fn-pop a { color: #4699C9; }
+.fn-pop a:hover { color: #fff; }
+.fn-pop::after {                                  /* the pointer: down to the marker, or up to it when the popup is below */
+  content: ""; position: absolute; left: var(--ax, 12px); top: 100%;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid #3d4450;
+}
+.fn-pop.fn-below::after { top: auto; bottom: 100%; border-top: 0; border-bottom: 4px solid #3d4450; }
+
+/* home page: the text sits in a raised box, as wide as on the old home page (620px), one step lighter than the navbar grey */
+.doc .home-box { box-sizing: border-box; width: 620px; max-width: 100%; padding: 12px 16px; background: #2a2e37; box-shadow: 10px 12px 28px rgba(0, 0, 0, .55); }
+.doc .home-box > :first-child { margin-top: 0; }
+.doc .home-box > :last-child { margin-bottom: 0; }

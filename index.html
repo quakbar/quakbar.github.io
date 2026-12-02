@@ -1,64 +1,26 @@
-<!doctype html>
-<html lang="en-US">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
-  <style>
-    @font-face {
-      font-family: 'Motiva Sans';
-      src: url("https://fonts.quakbar.com/motiva-sans-regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    body {
-      margin: 0;
-      font-family: 'Motiva Sans', Arial, Helvetica, sans-serif;
-      font-size: 9.5pt;
-      line-height: 1.3;
-      color: #cfd2d3;
-      background: #24282d;
-    }
-    a:link, a:visited { color: lightblue; }
-    a:hover { color: #ffffff; }
-    .navbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 29px;
-      padding: 0 10px;
-      font-size: 9.75pt;
-      background: #38393e;
-      border-bottom: 1px solid #000000;
-    }
-    .navbar a { position: relative; top: 1px; }
-    main { font-size: 9.75pt; }
-    .home-box {
-      max-width: 600px;
-      margin: 20px;
-      padding: 10px;
-      background: #38393e;
-      box-shadow: 20px 20px 20px rgba(0, 0, 0, 0.5);
-    }
-    .home-box > :first-child { margin-top: 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes</title>
+<script>/* fonts: from fonts.quakbar.com, or from assets/fonts/ on your own computer (opened as a file or from localhost) */
+document.write('<link rel="stylesheet" href="assets/css/' + (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'fonts-local.css' : 'fonts.css') + '">');</script>
+<noscript><link rel="stylesheet" href="assets/css/fonts.css"></noscript>
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/article.css">
+<link rel="stylesheet" href="assets/css/doc.css">
 </head>
-
 <body>
 
-<nav class="navbar">
-  <a href="index.html">Home</a>
-  <a href="notes.html">Notes</a>
-  <a href="resources.html">Resources</a>
-  <a href="about.html">About</a>
-</nav>
-
-<main>
-<div class="home-box">
-  <p>Website for managing notes.</p>
-</div>
+<main class="doc">
+  <div class="body">
+    <div class="home-box">
+      <p>Website for managing notes.</p>
+    </div>
+  </div>
 </main>
 
+<script src="assets/js/sidebar.js"></script>
 </body>
 </html>

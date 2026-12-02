@@ -1,0 +1,431 @@
+/* Category header style. To switch to the Unity "Controls" headers on every page,
+   delete the two comment marks around the next line:  /* and  */
+
+/* Unity-style sidebar — colours from the Steam-docs-style site's colour map, change them here */
+:root {
+  --sb-bg: #24272f;          /* panel */
+  --sb-top: #24272f;         /* top bar: same as the panel, as on the Steam-style site */
+  --sb-head: #2f343d;        /* group header bar (hover-box grey, a step lighter than the panel) */
+  --sb-head-line: #3d4450;   /* line above each header (tab row underline) */
+  --sb-head-under: #1a1d23;  /* line under each header (search-box dark) */
+  --sb-head-hover: #3d4450;  /* header hover (selected-tab grey) */
+  --sb-head-text: #dcdedf;   /* category title */
+  --sb-line: #3d4450;        /* divider */
+  --sb-text: #c7cbd0;        /* entry title */
+  --sb-muted: #8b929a;       /* author · year, week numbers, triangles */
+  --sb-faint: #6b7179;       /* counts, dates */
+  --sb-hover: #2f343d;       /* hover box */
+  --sb-current: #3e4b63;     /* selected entry box */
+  --sb-current-bar: #1a9fff; /* selected entry bar */
+  --sb-planned: #5f6670;     /* planned entries, placeholder */
+  --sb-button: #2c3038;      /* "+ ▾" button */
+  --sb-pill: #1a1d23;        /* tag pills */
+  --sb-pill-text: #c7cbd0;
+  --sb-link: #4699c9;        /* ":pdf" links */
+  --sb-input: #1a1d23;       /* search box */
+  --sb-scroll: #4a5160;      /* scrollbar */
+  --sb-tab-line: #111111;    /* dividers between tabs (near-black) */
+  --sb-width: clamp(376px, calc(25vw + 16px), 516px);   /* same as the Steam-style site: a quarter of the window + 16px, 376–516px */
+  --nb-h: 32px;              /* navbar height: as thick as the Type / Topic / Tag row */
+}
+
+* { box-sizing: border-box; }
+
+.sb {
+  width: var(--sb-width);
+  flex: none;
+  height: calc(100vh - var(--nb-h));         /* under the navbar */
+  position: sticky;
+  top: var(--nb-h);
+  display: flex; flex-direction: column;     /* search and tabs on top; the lists below scroll on their own (.sb-list) */
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font: 13px/1.35 "Motiva Sans", Arial, Helvetica, sans-serif;
+  -webkit-user-select: none; user-select: none;   /* Safari only obeys the -webkit- form */
+}
+.sb ul { list-style: none; margin: 0; padding: 0; }
+.sb a { color: inherit; text-decoration: none; }
+
+/* ---------- top bar (the "+ ▾ | Add new selector…" row) ---------- */
+.sb-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--sb-top);
+  border-bottom: 1px solid var(--sb-line);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.sb-top button {
+  background: var(--sb-button);
+  border: 0;
+  color: var(--sb-muted);
+  font: inherit;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.sb-top button:hover { background: var(--sb-hover); }
+.sb-top input {
+  flex: 1;
+  min-width: 0;
+  background: var(--sb-input);
+  border: 1px solid var(--sb-input);
+  color: var(--sb-text);
+  font: inherit;
+  padding: 3px 6px;
+  outline: none;
+}
+.sb-top input:focus { border-color: var(--sb-current-bar); }
+.sb-top input::placeholder { color: var(--sb-planned); font-style: italic; }
+
+/* ---------- group headers ("▼ Containers") ---------- */
+.sb details > summary { list-style: none; cursor: pointer; }
+.sb details > summary::-webkit-details-marker { display: none; }
+
+.sb-group > summary {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px 0 3px;
+  background: var(--sb-head);
+  border-top: 1px solid var(--sb-head-line);
+  border-bottom: 1px solid var(--sb-head-under);
+  color: var(--sb-head-text);
+  font-weight: normal;
+}
+.sb-group > summary:hover { background: var(--sb-head-hover); }
+.sb-group > ul { padding: 2px 0 6px; }
+
+/* the triangle — shared by groups and nested trees */
+.sb-tri {
+  width: 14px;
+  flex: none;
+  color: var(--sb-muted);
+  font-size: 9px;
+  transition: transform .1s;
+  display: inline-block;
+  text-align: center;
+}
+.sb details:not([open]) > summary .sb-tri { transform: rotate(-90deg); }
+/* category headers: arrow centred between the edge and the label, label stays put (3px + 14px arrow + 3px gap = 20px) */
+.sb-group > summary .sb-tri { margin-right: 3px; }
+
+/* ---------- rows ---------- */
+.sb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 8px 3px calc(26px + var(--depth, 0) * 14px);
+  min-height: 22px;
+}
+.sb-sub > summary.sb-row { padding-left: calc(6px + var(--depth, 0) * 14px); }   /* 6px + 14px arrow + 6px gap = 26px: titles line up with the other entries */
+a.sb-row:hover, .sb-note:hover > a.sb-row, .sb-sub > summary.sb-row:hover { background: var(--sb-hover); }
+a.sb-row.is-current { background: var(--sb-current); color: #fff; box-shadow: inset 2px 0 0 var(--sb-current-bar); }
+
+.sb-label { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; }   /* paper / book / course names */
+.sb-by { color: var(--sb-muted); }
+/* author · year on its own smaller line, title below */
+.sb-ay { display: block; font-size: 11px; line-height: 1.3; }
+a.is-current .sb-by { color: var(--sb-text); }
+
+/* small green ":pdf" link beside each note, like ":hover" in the selector list */
+.sb-note { position: relative; }
+.sb-note > a.sb-row { padding-right: 38px; }
+.sb .sb-pdf {
+  position: absolute;
+  right: 8px;
+  top: 3px;
+  color: var(--sb-link);
+  font-size: 12px;
+  opacity: 0;
+}
+.sb-note:hover .sb-pdf, .sb-row.is-current + .sb-pdf { opacity: 1; }
+.sb .sb-row.is-current + .sb-pdf { color: var(--sb-link); }   /* stays blue on the selected entry */
+.sb .sb-pdf:hover { text-decoration: underline; }
+/* the same ":pdf" link on a course, linking to its syllabus; shown while the course's own row is hovered */
+.sb-crs { position: relative; }
+.sb-crs > details > summary.sb-row { padding-right: 38px; }
+.sb-crs:has(> details > summary:hover) > .sb-pdf, .sb-crs > .sb-pdf:hover { opacity: 1; }
+.sb-crs:has(> .sb-pdf:hover) > details > summary.sb-row { background: var(--sb-hover); }
+/* and on an edited volume, linking to the whole book (notes/pdfs/Clemens1997_nato.pdf) */
+.sb-vol { position: relative; }
+.sb-vol > details > summary.sb-row { padding-right: 38px; }
+.sb-vol:has(> details > summary:hover) > .sb-pdf, .sb-vol > .sb-pdf:hover { opacity: 1; }
+.sb-vol:has(> .sb-pdf:hover) > details > summary.sb-row { background: var(--sb-hover); }
+
+/* week labels and planned (never clickable) entries */
+.sb-week {
+  padding: 5px 8px 2px calc(26px + var(--depth, 0) * 14px);
+  color: var(--sb-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.sb-planned { color: var(--sb-planned); cursor: default; }
+.sb-planned .sb-by { color: inherit; }
+.sb-req { color: #67c1f5; }   /* required-reading asterisk (point-title blue) */
+
+/* ---------- tag pills (".button :hover" look) ---------- */
+.sb-tags { padding: 4px 8px 6px 26px !important; }
+.sb-tags li { margin: 2px 0; }
+.sb-tag { display: inline-flex; align-items: center; gap: 4px; }
+.sb-pill {
+  background: var(--sb-pill);
+  color: var(--sb-pill-text);
+  padding: 2px 6px;
+}
+.sb-tag:hover .sb-pill { background: var(--sb-hover); color: #fff; }
+.sb-tag.is-current .sb-pill { outline: 1px solid var(--sb-current-bar); }
+.sb-count { color: var(--sb-faint); }
+
+/* filter */
+.sb [hidden] { display: none !important; }
+.sb-empty { padding: 8px 12px; color: var(--sb-muted); }
+
+/* the lists scroll below the search and tabs, so the scrollbar runs beside the lists only.
+   The browser's own scrollbar is hidden (it took 10px from the lists, leaving a gap beside headers and selected rows);
+   sidebar.js draws one on top of the lists instead (.sb-thumb), which you can drag */
+.sb-top, .sb-tabs { flex: none; }
+.sb-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.sb-list::-webkit-scrollbar { display: none; }
+.sb-thumb { position: absolute; right: 0; width: 10px; background: var(--sb-scroll); z-index: 3; touch-action: none; }
+.sb-thumb[hidden] { display: none; }
+/* while the scrollbar shows, text in the lists keeps clear of it (as with the browser's scrollbar), but the rows'
+   backgrounds still reach the edge: a transparent 10px border shows the row's own background */
+.sb.has-thumb .sb-list .sb-row, .sb.has-thumb .sb-list .sb-week, .sb.has-thumb .sb-list .sb-tagrow { border-right: 10px solid transparent; }
+.sb.has-thumb .sb-list .sb-pdf { right: 18px; }
+
+/* ---------- expand/collapse strip, copied from the Steam-style site ----------
+   sidebar.js adds it after the sidebar on every page. Click it, or press ], to hide or show the sidebar. */
+.rail {
+  flex: none;
+  position: sticky;
+  top: var(--nb-h);
+  align-self: flex-start;
+  width: 16px;                                /* (doc.css) */
+  height: calc(100vh - var(--nb-h));
+  background-color: #354257;                  /* (doc.css) */
+  overflow: hidden;
+  cursor: pointer;
+}
+.rail:hover { background-color: #41516b; }    /* (doc.css) */
+.rail div {
+  position: absolute;
+  left: 0; top: -2px;
+  width: 100%; height: 1135px;                /* places the arrows as on the Steam-style site */
+  /* arrow image, size and repeat are (doc.css) */
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAFQCAYAAAC23P65AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwgAADsIBFShKgAAAABl0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC4xMzQDW3oAAAK9SURBVHhepdJLbsJAEEBBcg/uf6IssshdyDSykB3XgodHKhk/Zlrmc3s8HpcwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMheNa6/o1nje7td83TmEzh7+Xn+W+nX2u7f2XU9jMgDk863d5DVmvD05h577M4VmvIet6cAo78xT7IfNE0w77Djf/XB5w6SNc/hJnwOc/47Zxhnz8R3obY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPBWDAWjAVjwVgwFowFY8FYMBaMBWPB+L7H7Q+4k5ebbiK0iAAAAABJRU5ErkJggg==);
+  background-size: contain;
+  background-repeat: space;
+  transform: rotateY(180deg);                 /* sidebar open: arrows point left */
+}
+html.closed .sb { display: none; }
+html.closed .rail div { transform: none; }   /* sidebar hidden: arrows point right */
+
+/* ---------- category headers in the Unity "Controls" style ----------
+   Flat bar with a lighter line above and below, and a solid triangle centred in the 20px before the label.
+   All categories use the softer colours. */
+.sb .sb-group > summary {
+  --cat-bar: #343a45; --cat-line: #3d4450; --cat-hover: #3d4450;       /* softer (as in v49) */
+  --cat-text: #dcdedf; --cat-tri: #8b929a;
+  padding: 0 6px;
+  background: var(--cat-bar);
+  border-top: 1px solid var(--cat-line);
+  border-bottom: 1px solid var(--cat-line);
+  color: var(--cat-text);
+}
+.sb .sb-group > summary:hover { background: var(--cat-hover); }
+/* open: 8 x 7 triangle pointing down, 6px on each side */
+.sb .sb-group > summary .sb-tri {
+  width: 0; height: 0; font-size: 0; margin: 0 6px 0 0; transform: none;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid var(--cat-tri); border-bottom: 0;
+}
+/* closed: 7 x 8 triangle pointing right, 7px on each side */
+.sb details.sb-group:not([open]) > summary .sb-tri {
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 7px solid var(--cat-tri); border-right: 0;
+  margin: 0 6px 0 1px; transform: none;
+}
+
+/* ---------- course trees (built by sidebar.js from data/syllabi/*.js) ---------- */
+.sb-tid { color: var(--sb-muted); font-size: 11px; margin-right: 6px; }   /* week and section numbers */
+.sb-n { flex: none; margin-left: 8px; padding-top: 1px; color: var(--sb-faint); font-size: 11px; }   /* dates and paper counts */
+.sb-tsub > summary .sb-label { color: var(--sb-muted); }                 /* sub-headings, in italics */
+/* open weeks, headings, sections and sub-headings wrap onto more lines; a wrapped line starts under the title, not under the number */
+.sb-tree:not(.sb-course) > summary .sb-label { display: flex; align-items: baseline; }
+/* ...but only once the branch is open: a closed branch stays on one line, cut with … (hover shows the full title) */
+.sb-tree:not(.sb-course):not([open]) > summary .sb-label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-tree:not(.sb-course) > summary .sb-tid { flex: none; }
+/* in the tree, the arrow sits level with the first line (exactly where it is on a one-line row), not between wrapped lines:
+   (16.875px title line - 12.15px arrow line) / 2 centres the arrow on the first line. Course entries stay centred. */
+.sb-tree:not(.sb-course) > summary.sb-row { align-items: flex-start; }
+.sb-tree:not(.sb-course) > summary .sb-tri { margin-top: calc((16.875px - 12.15px) / 2); }
+/* nested arrows sit under the number (or first letter) of the branch above them: 2px right of where the indent puts them */
+.sb-tree:not(.sb-course) > summary .sb-tri { position: relative; left: 2px; }
+/* arrows in course trees and topics sit in the vertical middle of their row (two-line course entries included) */
+.sb-sub > summary.sb-row { align-items: center; }
+.sb-sub > summary.sb-row .sb-n { align-self: flex-start; }   /* dates and counts stay level with the title, as before */
+
+/* search bar 32px tall, as on the Steam-style site; the "+ ▾" button matches it and sits on the right */
+.sb-top input { height: 32px; }
+.sb-top button { height: 32px; display: flex; align-items: center; order: 2; }
+
+/* book titles in italics (the author · year line above stays upright) */
+.sb-group[data-id="books"] .sb-label { font-style: italic; }
+.sb-group[data-id="books"] .sb-label .sb-ay { font-style: normal; }
+.sb-group[data-id="books"] .sb-volume .sb-item .sb-label { font-style: normal; }   /* chapter titles in a volume: upright, like papers */
+
+/* v96: the sidebar is no longer hidden while a page loads: Safari left ghost arrows and blank entries behind
+   when it was shown again. sidebar.js runs before the first paint, so nothing half-built is drawn anyway. */
+
+/* search: matched letters in white with a 2px blue underline (the selected-entry blue) */
+.sb mark.sb-hit { background: none; color: #fff; text-decoration: underline #1a9fff; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+
+/* ---------- key hints in the search box (as on the Steam-style site) ----------
+   "f" shows while you are not in the box (press F, or click it, to jump there); it hides when you click in,
+   and "esc" shows whenever there is text in the box (click it, or press Esc in the box, to clear the search). */
+.sb-field { position: relative; flex: 1; min-width: 0; display: flex; }
+.sb-top .sb-field input { flex: 1; width: 100%; padding-right: 40px; font-size: 13.7px; }   /* same size as the Steam-style site's search */
+.sb-field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }   /* "esc" replaces the browser's own × */
+.sb-top .sb-field .sb-key {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  height: auto; order: 0; margin: 0; background: none;
+  font: inherit; font-size: 11.6px; color: #6b7179; border: 1px solid #3a3f48; padding: 0 5px; line-height: 16px;
+}
+.sb-top .sb-field .sb-key-f { cursor: pointer; }
+.sb-top .sb-field .sb-key-f:hover { color: #c7cbd0; border-color: #4a5160; background: none; }
+.sb-top .sb-field .sb-esc { display: none; cursor: pointer; }
+.sb-top .sb-field .sb-esc:hover { color: #c7cbd0; border-color: #4a5160; background: none; }
+.sb-field.focus .sb-key-f, .sb-field.has-text .sb-key-f { display: none; }   /* f: only when the box is empty and you are not in it */
+.sb-top .sb-field.has-text .sb-esc { display: block; }   /* esc: whenever there is text, even after clicking out of the box */
+
+/* v94: 8px of space all round the search bar; the "+ ▾" button is a 32 x 32 square */
+.sb-top { padding: 8px; }
+.sb-top .sb-toggle-all { width: 32px; height: 32px; padding: 0; justify-content: center; flex: none; }
+
+/* ---------- tabs: Type / Topic / Tag, then the chosen tab's categories (built by sidebar.js) ----------
+   Unity-style window tabs with icons. Colours are the variables at the top of this file:
+   strip = search-box dark, unselected tab = panel, selected tab = hover grey with the blue line on top;
+   the second row sits on the "+ ▾" button grey; near-black lines divide the tabs and the two rows. */
+.sb-tabs { position: sticky; top: 49px; z-index: 2; }   /* stays under the search bar (8 + 32 + 8 + 1px line, v94 spacing) */
+.sb-tr { display: flex; flex-wrap: wrap; }
+.sb-tr button {
+  display: flex; align-items: center; gap: 5px;
+  margin: 0; border: 0; font: inherit; white-space: nowrap; cursor: pointer;
+  color: var(--sb-muted); background: var(--sb-bg);
+  border-top: 2px solid transparent;
+}
+.sb-tr button:hover { color: var(--sb-head-text); }
+.sb-tr button.on { color: var(--sb-head-text); border-top-color: var(--sb-current-bar); }
+.sb-tr svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.sb-tr1 { background: var(--sb-input); border-bottom: 1px solid var(--sb-tab-line); }   /* full near-black line between the rows */
+.sb-tr1 button { padding: 6px 11px; font-size: 13px; border-right: 1px solid var(--sb-tab-line); }
+.sb-tr1 button.on { background: var(--sb-hover); }
+.sb-tr1 svg { width: 15px; height: 15px; }
+
+.sb-tr2 { background: var(--sb-button); border-bottom: 1px solid var(--sb-tab-line); }   /* medium icon tabs, on the "+ ▾" button grey; near-black line under them */
+.sb-tr2 button { padding: 5px 8px; font-size: 12.5px; border-right: 1px solid var(--sb-tab-line); }
+.sb-tr2 button.on { background: var(--sb-line); }
+.sb-tr2 svg { width: 13px; height: 13px; }
+
+/* categories not in the chosen tab are hidden, except while searching */
+.sb:not(.sb-searching) .sb-group.sb-off { display: none; }
+/* one category chosen (Courses, Papers, Books…): its header bar is hidden, as the tab already names it */
+.sb.sb-single:not(.sb-searching) .sb-group > summary { display: none; }
+.sb.sb-single:not(.sb-searching) .sb-group > ul { padding-top: 4px; }
+
+/* ---------- collapse all / expand all button: minimize and maximize arrows (drawn by sidebar.js) ----------
+   The 32 x 32 square and the 8px spacing are from v94 above. */
+.sb-top .sb-toggle-all { font-size: 0; }   /* hides the old "+ ▾" text until the icon is drawn */
+.sb-top .sb-toggle-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sb-top .sb-toggle-all:hover { color: var(--sb-head-text); }
+.sb-top .sb-toggle-all.is-idle { color: var(--sb-planned); cursor: default; }
+.sb-top .sb-toggle-all.is-idle:hover { background: var(--sb-button); color: var(--sb-planned); }
+
+/* ---------- Tag tab: one entry per #tag with its count (built by sidebar.js from data/notes.js) ----------
+   Clicking one selects it (blue bar); later it will open notes.html#tag (see TAG_PAGE in sidebar.js). */
+.sb-taglist { padding: 4px 0 6px !important; }
+.sb .sb-tagrow { padding-left: 14px; align-items: baseline; cursor: pointer; }
+.sb-tagrow .sb-label { overflow-wrap: anywhere; }
+.sb-hash { color: var(--sb-faint); margin-right: 1px; }
+a.sb-tagrow.is-current .sb-hash,
+a.sb-tagrow.is-current .sb-n { color: var(--sb-text); }
+.sb.sb-searching .sb-taglist { display: none; }   /* search shows notes, not tags */
+/* search results come from every tab, so no tab shows as selected while they're shown */
+.sb.sb-searching .sb-tr button.on { color: var(--sb-muted); background: var(--sb-bg); border-top-color: transparent; }
+.sb.sb-searching .sb-tr button.on:hover { color: var(--sb-head-text); }
+
+/* ---------- v102: week and section numbers in a fixed-width slot, so the titles after them line up ----------
+   Sized from the widest numbers in the reading lists ("10" for weeks, "11m" for sections, measured in Motiva 11px).
+   Digits are all the same width, so 8, 9 and 10 start their titles at the same place. */
+.sb-tweek > summary .sb-tid,
+.sb-tsect > summary .sb-tid { display: inline-block; font-variant-numeric: tabular-nums; }
+.sb-tweek > summary .sb-tid { min-width: 15px; }
+.sb-tsect > summary .sb-tid { min-width: 25px; }
+
+/* ---------- v102: no flicker when sidebar.js arrives late ----------
+   When the browser has to fetch sidebar.js again (e.g. after you've been away), it can draw the page before the
+   script runs: no tabs, every category open. Until sidebar.js marks the page ready, the area under the search bar
+   is covered with the panel colour, so you see an empty panel for a moment instead of the list jumping around.
+   It is an overlay, not hiding the entries themselves (v96: hiding them left ghosts in Safari).
+   Safety net: if sidebar.js never runs, the cover disappears after 1.5s. */
+html:not(.sb-ready) .sb::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 49px;                          /* below the search bar: 8 + 32 + 8 + 1px line */
+  height: calc(100vh - var(--nb-h) - 49px);   /* the sidebar is under the navbar */
+  background: var(--sb-bg);
+  z-index: 5;
+  animation: sb-uncover 0s 1.5s forwards;
+}
+@keyframes sb-uncover { to { visibility: hidden; } }
+
+/* ======================================================================================================
+   EXPERIMENT: targeted sidebar text sizes, and thinner (Mac) font rendering like the articles.
+   Titles go to 13px; author · year lines go to 11.5px; dates, counts and week and section numbers go to 12px.
+   Tabs, search and headers are left as they were.
+   To undo it, delete everything from the line above to the end of the file. Nothing else was changed.
+   ====================================================================================================== */
+.sb-label { font-size: 13px; }                              /* was 12.5px: paper, book and course names */
+.sb-ay { font-size: 11.5px; }                               /* was 11px: author · year lines (a smaller step than the rest) */
+.sb-n { font-size: 12px; }                                  /* was 11px: dates and counts */
+.sb-tid { font-size: 12px; }                                /* was 11px: week and section numbers */
+.sb-week { font-size: 12px; }                               /* was 11px */
+.sb-tweek > summary .sb-tid { min-width: 16px; }            /* was 15px: number slots widened so titles still line up */
+.sb-tsect > summary .sb-tid { min-width: 27px; }            /* was 25px */
+.sb { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }   /* thinner text on a Mac, as in the articles (doc.css); no effect on Windows */
+/* ====================================== end of experiment ====================================== */
+
+/* a tag no note has yet: dimmed like a planned entry (still clickable) */
+a.sb-tagrow.sb-tag0, a.sb-tagrow.sb-tag0 .sb-hash, a.sb-tagrow.sb-tag0 .sb-n { color: var(--sb-planned); }
+a.sb-tagrow.sb-tag0.is-current, a.sb-tagrow.sb-tag0.is-current .sb-hash, a.sb-tagrow.sb-tag0.is-current .sb-n { color: var(--sb-text); }
+
+/* ---------- navbar: thin bar across the top (built by sidebar.js), in the sidebar grey, after Steam's:
+   light links 14px apart; the current page in the tabs' blue with a 2px blue underline centred on the bar's bottom line. ---------- */
+body { padding-top: var(--nb-h); }
+html { scroll-padding-top: var(--nb-h); }   /* links to a footnote or heading don't land under the bar */
+.nb {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: var(--nb-h);
+  display: flex;
+  padding: 0 11px;                            /* + the link's 5px: the first word starts 16px in */
+  background: var(--sb-bg);
+  border-bottom: 1px solid var(--sb-tab-line);
+  font: 14px/1 "Motiva Sans", Arial, Helvetica, sans-serif;   /* the article text size */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none; user-select: none;   /* Safari only obeys the -webkit- form */
+}
+.nb a {
+  position: relative;
+  display: flex; align-items: center;
+  padding: 0 5px 2px;                         /* 10px between words; the words sit in the middle of the bar, clear of the underline */
+  color: #dcdedf; text-decoration: none;
+  transform: translateY(2.5px);               /* the underline sits lower, centred on the bottom line */
+}
+.nb a:hover { color: #fff; }
+.nb a.on { color: var(--sb-current-bar); }   /* the tabs' blue, #1a9fff */
+.nb a.on::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 1px; height: 2px; background: var(--sb-current-bar); }
