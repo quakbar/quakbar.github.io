@@ -556,6 +556,7 @@ var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';  
       if (before) { groups.forEach(function (d) { d.open = before[d.dataset.id]; }); before = null; }
       empty.hidden = true;
       filtering = false;
+      try { sessionStorage.removeItem('sb-q-toggles'); } catch (e) {}   // the search is over: forget its opened and closed lists
       publish(null);
       return;
     }
@@ -705,7 +706,34 @@ var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';  
       var shown = Array.prototype.filter.call(sb.querySelectorAll('details.sb-group'), function (d) { return d.parentElement === sc && !d.classList.contains('sb-off'); });
       empty.hidden = !shown.length || !sb.querySelector('.sb-taglist').hidden || shown.some(function (d) { return !d.hidden; });
     } else empty.hidden = any;
+    // lists you opened or closed yourself during this search stay that way, also on the next page
+    var mine = searchToggles();
+    Object.keys(mine).forEach(function (id) {
+      var d = sb.querySelector('details[data-id="' + id + '"]');
+      if (d && !d.hidden) d.open = mine[id];
+    });
   }
+  // Lists opened or closed by hand while searching, kept for that search only (for this browser tab):
+  // a new search starts fresh, and clearing the search goes back to how the lists were before it.
+  var TOGGLES = 'sb-q-toggles';
+  function searchToggles() {
+    var q = input.value.trim(), t = null;
+    try { t = JSON.parse(sessionStorage.getItem(TOGGLES)); } catch (e) {}
+    if (!t || t.q !== q) {
+      t = { q: q, ids: {} };
+      try { if (q) sessionStorage.setItem(TOGGLES, JSON.stringify(t)); else sessionStorage.removeItem(TOGGLES); } catch (e) {}
+    }
+    return t.ids;
+  }
+  sb.addEventListener('click', function (e) {
+    var sum = e.target.closest('summary'), d = sum && sum.parentElement;
+    if (!filtering || !d || d.tagName !== 'DETAILS' || !d.dataset.id || e.target.closest('a')) return;
+    setTimeout(function () {   // after the list has opened or closed
+      var ids = searchToggles();
+      ids[d.dataset.id] = d.open;
+      try { sessionStorage.setItem(TOGGLES, JSON.stringify({ q: input.value.trim(), ids: ids })); } catch (e) {}
+    }, 0);
+  });
   input.addEventListener('input', filter);
   // Key hints: "F" while you are not in the box, a clickable "esc" while you type in it
   var field = input.closest('.sb-field'), escBtn = sb.querySelector('.sb-esc');
