@@ -26,7 +26,7 @@
   --sb-scroll: #4a5160;      /* scrollbar */
   --sb-tab-line: #111111;    /* dividers between tabs (near-black) */
   --sb-width: clamp(376px, calc(25vw + 16px), 516px);   /* same as the Steam-style site: a quarter of the window + 16px, 376–516px */
-  --nb-h: 32px;              /* navbar height: as thick as the Type / Topic / Tag row */
+  --nb-h: 34px;              /* navbar height; the sidebar and the strip below it follow */
 }
 
 * { box-sizing: border-box; }
@@ -143,6 +143,9 @@ a.is-current .sb-by { color: var(--sb-text); }
   opacity: 0;
 }
 .sb-note:hover .sb-pdf, .sb-row.is-current + .sb-pdf { opacity: 1; }
+.sb-cpdf { position: relative; }   /* a course with a page and a PDF (data/courses.js): its :pdf works like a note's */
+.sb-cpdf > a.sb-row { padding-right: 38px; }
+.sb-cpdf:hover .sb-pdf { opacity: 1; }
 .sb .sb-row.is-current + .sb-pdf { color: var(--sb-link); }   /* stays blue on the selected entry */
 .sb .sb-pdf:hover { text-decoration: underline; }
 /* the same ":pdf" link on a course, linking to its syllabus; shown while the course's own row is hovered */
@@ -150,6 +153,7 @@ a.is-current .sb-by { color: var(--sb-text); }
 .sb-crs > details > summary.sb-row { padding-right: 38px; }
 .sb-crs:has(> details > summary:hover) > .sb-pdf, .sb-crs > .sb-pdf:hover { opacity: 1; }
 .sb-crs:has(> .sb-pdf:hover) > details > summary.sb-row { background: var(--sb-hover); }
+.sb-crs-src > details > summary.sb-row { padding-right: 58px; }   /* ":source", where the syllabus is published, is wider than ":pdf" */
 /* and on an edited volume, linking to the whole book (notes/pdfs/Clemens1997_nato.pdf) */
 .sb-vol { position: relative; }
 .sb-vol > details > summary.sb-row { padding-right: 38px; }
@@ -166,20 +170,9 @@ a.is-current .sb-by { color: var(--sb-text); }
 }
 .sb-planned { color: var(--sb-planned); cursor: default; }
 .sb-planned .sb-by { color: inherit; }
+.sb-see { width: 9px; height: 9px; margin-left: 5px; vertical-align: 0; fill: none; stroke: var(--sb-link); stroke-width: 1.5; stroke-linecap: butt; stroke-linejoin: miter; }   /* ↗ after a chapter's author and year: its notes are a section of a bigger note */
 .sb-req { color: #67c1f5; }   /* required-reading asterisk (point-title blue) */
 
-/* ---------- tag pills (".button :hover" look) ---------- */
-.sb-tags { padding: 4px 8px 6px 26px !important; }
-.sb-tags li { margin: 2px 0; }
-.sb-tag { display: inline-flex; align-items: center; gap: 4px; }
-.sb-pill {
-  background: var(--sb-pill);
-  color: var(--sb-pill-text);
-  padding: 2px 6px;
-}
-.sb-tag:hover .sb-pill { background: var(--sb-hover); color: #fff; }
-.sb-tag.is-current .sb-pill { outline: 1px solid var(--sb-current-bar); }
-.sb-count { color: var(--sb-faint); }
 
 /* filter */
 .sb [hidden] { display: none !important; }
@@ -238,15 +231,21 @@ html.closed .rail div { transform: none; }   /* sidebar hidden: arrows point rig
   color: var(--cat-text);
 }
 .sb .sb-group > summary:hover { background: var(--cat-hover); }
-/* open: 8 x 7 triangle pointing down, 6px on each side */
+/* The triangle is placed on its own (absolutely), and the label always starts 20px in, so opening or closing a
+   category can't move the label. (Before, the triangle's size and margins pushed the label along; on screens
+   scaled to 125% or 150%, as on many Windows laptops, the browser rounds those differently in each state,
+   which nudged the label sideways.) */
+.sb .sb-group > summary { position: relative; padding-left: 20px; }
+/* open: 8 x 7 triangle pointing down, 6px from the edge */
 .sb .sb-group > summary .sb-tri {
-  width: 0; height: 0; font-size: 0; margin: 0 6px 0 0; transform: none;
+  position: absolute; left: 6px; top: calc(50% - 3px); transform: none;   /* lands on whole pixels, where the old centred triangle drew */
+  width: 0; height: 0; font-size: 0; margin: 0;
   border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid var(--cat-tri); border-bottom: 0;
 }
-/* closed: 7 x 8 triangle pointing right, 7px on each side */
+/* closed: 7 x 8 triangle pointing right, 7px from the edge */
 .sb details.sb-group:not([open]) > summary .sb-tri {
   border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 7px solid var(--cat-tri); border-right: 0;
-  margin: 0 6px 0 1px; transform: none;
+  left: 7px; margin: 0; top: calc(50% - 4px); transform: none;
 }
 
 /* ---------- course trees (built by sidebar.js from data/syllabi/*.js) ---------- */
@@ -405,7 +404,7 @@ a.sb-tagrow.sb-tag0, a.sb-tagrow.sb-tag0 .sb-hash, a.sb-tagrow.sb-tag0 .sb-n { c
 a.sb-tagrow.sb-tag0.is-current, a.sb-tagrow.sb-tag0.is-current .sb-hash, a.sb-tagrow.sb-tag0.is-current .sb-n { color: var(--sb-text); }
 
 /* ---------- navbar: thin bar across the top (built by sidebar.js), in the sidebar grey, after Steam's:
-   light links 14px apart; the current page in the tabs' blue with a 2px blue underline centred on the bar's bottom line. ---------- */
+   light links; the current page is blue, with a 2px blue underline centred on the bar's bottom line. ---------- */
 body { padding-top: var(--nb-h); }
 html { scroll-padding-top: var(--nb-h); }   /* links to a footnote or heading don't land under the bar */
 .nb {
@@ -427,5 +426,6 @@ html { scroll-padding-top: var(--nb-h); }   /* links to a footnote or heading do
   transform: translateY(2.5px);               /* the underline sits lower, centred on the bottom line */
 }
 .nb a:hover { color: #fff; }
-.nb a.on { color: var(--sb-current-bar); }   /* the tabs' blue, #1a9fff */
-.nb a.on::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 1px; height: 2px; background: var(--sb-current-bar); }
+/* the current page: its word and its underline in the tabs' blue, #1a9fff */
+.nb a.on { color: var(--sb-current-bar); }
+.nb a.on::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: .8px; height: 2px; background: var(--sb-current-bar); }   /* .8px, not 1: centred on the bottom line at 125% scaling too */
