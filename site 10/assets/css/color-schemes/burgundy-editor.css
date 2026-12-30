@@ -1,0 +1,31 @@
+/* EXPERIMENTAL burgundy scheme (Lorem Ipsum), from the colours of your Lisp editor screenshots.
+   Measured from the screenshots: background #16010b, text #e7d8e3, keyword pink #b84065 (defun, defstruct; point titles use Vasquez's #bd2d51 instead),
+   function mauve #a06b9b (add-cd), keyword-symbol pink #a55f87 (:title), package mauve #ae7899 (:greaser),
+   teal #6db7ac (*collection*), cursor red #ea3347.
+   Not in the screenshots, made from those colours: the tag box #2b0a1a and the lines #3d1428 (under the citation, above the footnotes).
+   Applies to a page whose <body> has class="burgundy-editor"; the navbar and sidebar keep the site's colours. */
+body.burgundy-editor { background: #16010b; }                                   /* article background */
+.burgundy-editor .doc { color: #e7d8e3; }                                       /* body text */
+.burgundy-editor .doc b, .burgundy-editor .doc strong { color: #e7d8e3; }       /* bold words */
+.burgundy-editor .doc .title, .burgundy-editor .doc .body h2 { color: #e7d8e3; }/* title and section headings */
+.burgundy-editor .doc .body > ol > li > b,
+.burgundy-editor .doc .body > ol > li > h4:first-child { color: #bd2d51; }      /* paragraph titles: Vasquez's red-pink (was defun pink #b84065) */
+.burgundy-editor .doc .body ol ol > li > b,
+.burgundy-editor .doc .body ol ol > li > h4:first-child { color: #a06b9b; }     /* nested titles: add-cd mauve */
+.burgundy-editor .doc .body ol ol ol > li > b,
+.burgundy-editor .doc .body ol ol ol > li > h4:first-child { color: #a55f87; }  /* one level deeper: :title pink */
+.burgundy-editor .doc .crumbs,
+.burgundy-editor .doc .body .footnotes,
+.burgundy-editor .doc .body figcaption { color: #ae7899; }                      /* secondary text: :greaser mauve */
+.burgundy-editor .doc a { color: #4ea4e2; }                                     /* links and footnote markers: Vasquez's blue (was teal #6db7ac) */
+.burgundy-editor .doc a:hover { color: #fff; }
+.burgundy-editor .doc .rule { background: #3d1428; }
+.burgundy-editor .doc .body .footnotes { border-top-color: #3d1428; }      /* the line above the footnotes, like the rule */
+.burgundy-editor .doc ::selection { background: #ea3347; color: #16010b; }      /* selected text: the cursor red */
+.burgundy-editor .doc .doc-tags a { background: #33141f; color: #e2cad8; }    /* tag boxes: as on Vasquez */
+.burgundy-editor .doc .doc-tags a:hover { background: #3b2030; color: #fff; }
+.burgundy-editor .doc .doc-tags .doc-hash { color: #7a3a55; }
+.burgundy-editor .doc .doc-tags a:hover .doc-hash { color: #b48d9e; }
+.burgundy-editor .doc .doc-tags a.doc-more { background: none; color: #b48d9e; }
+.burgundy-editor .doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+.burgundy-editor .fn-pop .fn-pop-l, .burgundy-editor .fn-pop a { color: #4ea4e2; }   /* footnote popups: the same blue */

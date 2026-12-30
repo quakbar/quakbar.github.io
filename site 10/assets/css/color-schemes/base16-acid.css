@@ -1,0 +1,41 @@
+/* "base16-acid" scheme, from your Emacs theme base16-acid.
+
+   The palette, and where each colour goes:
+     #1a1218  base00 background (dark plum)            #d4b8c8  base05 plain text (pale pink)
+     #2a2028  base01 lighter background (dark mauve)    #f5e8ef  base07 lightest text (pink-white)
+     #3d2d38  base02 selection (dusty plum)             #927885  base03 comments (muted mauve)
+     #aa8e9b  base04 dark text (faded rose)             #f03878  base08 red
+     #f848b8  base0E magenta                            #d47098  base09 rose (your org-level-3, bold)
+     #00b8d4  base0D cyan                               (base0A #d050e0, base0B/0C greens: unused)
+
+   Applies to a page whose <body> has class="base16-acid"; the navbar and sidebar keep the site's colours. */
+body.base16-acid { background: #1a1218; }                                            /* article background: base00 */
+.base16-acid .doc { color: #d4b8c8; }                                                /* body text: base05 */
+.base16-acid .doc b, .base16-acid .doc strong { color: #f5e8ef; }                           /* bold words: base07 */
+.base16-acid .doc .title, .base16-acid .doc .body h2 { color: #f5e8ef; }                    /* title and section headings: base07 */
+.base16-acid .doc .body > ol > li > b,
+.base16-acid .doc .body > ol > li > h4:first-child { color: #f03878; }               /* paragraph titles: base08 red */
+.base16-acid .doc .body ol ol > li > b,
+.base16-acid .doc .body ol ol > li > h4:first-child { color: #f848b8; }              /* (a), (b): base0E magenta */
+.base16-acid .doc .body ol ol ol > li > b,
+.base16-acid .doc .body ol ol ol > li > h4:first-child { color: #d47098; }           /* i., ii.: base09 rose */
+.base16-acid .doc .crumbs { color: #927885; }                                        /* citation: base03 comments */
+.base16-acid .doc .body .footnotes,
+.base16-acid .doc .body figcaption { color: #927885; }                               /* footnotes, captions: base03 */
+.base16-acid .doc a { color: #00b8d4; }                                              /* links and footnote markers: base0D */
+.base16-acid .doc a:hover { color: #fff; }
+.base16-acid .doc .rule { background: #3d2d38; }                                     /* lines: base02 */
+.base16-acid .doc .body h2 { border-bottom-color: #3d2d38; }
+.base16-acid .doc .body .footnotes { border-top-color: #3d2d38; }
+.base16-acid .doc ::selection { background: rgba(62, 46, 57, .99); color: #f5e8ef; } /* selected text: base02 #3d2d38 (this see-through value lands exactly on it), pink-white text. The .99 stops Safari from recolouring it (Safari rewrites fully opaque selection colours; it keeps ones that are already see-through) */
+.base16-acid .doc .doc-tags a { background: #2a2028; color: #aa8e9b; }              /* tag boxes: base01 with base04 text */
+.base16-acid .doc .doc-tags a:hover { background: #3d2d38; color: #fff; }           /* hover: base02 */
+.base16-acid .doc .doc-tags .doc-hash { color: #d47098; }                            /* the #: base09 */
+.base16-acid .doc .doc-tags a:hover .doc-hash { color: #aa8e9b; }
+.base16-acid .doc .doc-tags a.doc-more { background: none; color: #927885; }         /* "+2 more": the citation colour */
+.base16-acid .doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+.base16-acid .fn-pop { background: #2a2028; border-color: #3d2d38; color: #d4b8c8; } /* footnote popups: base01, base02 border */
+.base16-acid .fn-pop .fn-pop-l, .base16-acid .fn-pop a { color: #00b8d4; }
+.base16-acid .fn-pop a:hover { color: #fff; }
+.base16-acid .fn-pop::after { border-top-color: #3d2d38; }
+.base16-acid .fn-pop.fn-below::after { border-top-color: transparent; border-bottom-color: #3d2d38; }

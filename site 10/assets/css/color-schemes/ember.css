@@ -1,0 +1,35 @@
+/* EXPERIMENTAL "Ember" scheme (Lorem Ipsum III), from the colours of your beanie photo:
+   the knit's burgundy #571724 (shades #48101c to #58202c) and the pattern's red-orange #e5463e.
+   The page is a near-black burgundy so the text reads; the knit colour is used for lines and boxes,
+   the red-orange for the point titles, with lighter warm tints of it below.
+   Applies to a page whose <body> has class="ember"; the navbar and sidebar keep the site's colours. */
+body.ember { background: #1c0a0d; }                                            /* article background: the knit, near-black */
+.ember .doc { color: #ecdfdb; }                                                /* body text: a warm off-white */
+.ember .doc b, .ember .doc strong { color: #fff4ef; }                          /* bold words */
+.ember .doc .title, .ember .doc .body h2 { color: #fff4ef; }                   /* title and section headings */
+.ember .doc .body > ol > li > b,
+.ember .doc .body > ol > li > h4:first-child { color: #e5463e; }               /* paragraph titles: the beanie's red-orange */
+.ember .doc .body ol ol > li > b,
+.ember .doc .body ol ol > li > h4:first-child { color: #ee8a6c; }              /* (a), (b): a lighter coral */
+.ember .doc .body ol ol ol > li > b,
+.ember .doc .body ol ol ol > li > h4:first-child { color: #c9726a; }           /* i., ii.: a dusty coral */
+.ember .doc .crumbs { color: #b8958f; }                                        /* citation: warm grey-rose */
+.ember .doc .body .footnotes,
+.ember .doc .body figcaption { color: #a8908b; }                               /* footnotes, captions */
+.ember .doc a { color: #f4a37e; }                                              /* links and footnote markers: peach */
+.ember .doc a:hover { color: #fff; }
+.ember .doc .rule { background: #4a1520; }                                     /* lines: the knit burgundy */
+.ember .doc .body h2 { border-bottom-color: #4a1520; }
+.ember .doc .body .footnotes { border-top-color: #4a1520; }
+.ember .doc ::selection { background: #571724; }                               /* selected text: the knit colour */
+.ember .doc .doc-tags a { background: #34111a; color: #ecdfdb; }               /* tag boxes: dark knit */
+.ember .doc .doc-tags a:hover { background: #571724; color: #fff; }
+.ember .doc .doc-tags .doc-hash { color: #a5473f; }                            /* the #: a quiet red-orange */
+.ember .doc .doc-tags a:hover .doc-hash { color: #ee8a6c; }
+.ember .doc .doc-tags a.doc-more { background: none; color: #b8958f; }
+.ember .doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+.ember .fn-pop { background: #2a0e14; border-color: #571724; color: #ecdfdb; } /* footnote popups */
+.ember .fn-pop .fn-pop-l, .ember .fn-pop a { color: #f4a37e; }
+.ember .fn-pop a:hover { color: #fff; }
+.ember .fn-pop::after { border-top-color: #571724; }
+.ember .fn-pop.fn-below::after { border-top-color: transparent; border-bottom-color: #571724; }

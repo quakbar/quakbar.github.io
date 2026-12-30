@@ -1,0 +1,44 @@
+/* EXPERIMENTAL "Emacs rose" scheme (Lorem Ipsum II), from your four Emacs/SLY screenshots, converted from the
+   Mac display profile to true sRGB. The text colours come from the letters' brightest pixels and agree across two
+   screenshots to within a shade or two; the background and cursor are exact.
+
+   The palette, and where each colour comes from in Emacs:
+     #19000b  background                      #f0dbe8  plain text
+     #c63d6c  keywords (defun, dolist)        #b068a2  function names (add-cd, list-cds)
+     #b2628c  keyword arguments (:title)      #b48d9e  comments (;; adding cd function)
+     #67b3c9  REPL prompt (GREASER>)          #78a9b8  strings in code ("~a by ~a")
+     #3b2030  line between windows            #4f2231  completion popup, selected row
+     #770124  active mode line                #ff0041  cursor
+     #fffcff  mode line text (*sly-mrepl*)
+
+   Applies to a page whose <body> has class="emacs-rose"; the navbar and sidebar keep the site's colours. */
+body.emacs-rose { background: #19000b; }                                       /* article background */
+.emacs-rose .doc { color: #f0dbe8; }                                           /* body text: plain code text */
+.emacs-rose .doc b, .emacs-rose .doc strong { color: #fffcff; }                /* bold words: the mode line's white */
+.emacs-rose .doc .title, .emacs-rose .doc .body h2 { color: #fffcff; }         /* title and section headings: the mode line's white */
+.emacs-rose .doc .body > ol > li > b,
+.emacs-rose .doc .body > ol > li > h4:first-child { color: #bd2d51; }          /* paragraph titles: Vasquez's #bd2d51, more saturated than defun's #c63d6c */
+.emacs-rose .doc .body ol ol > li > b,
+.emacs-rose .doc .body ol ol > li > h4:first-child { color: #b068a2; }         /* (a), (b): function names (add-cd) */
+.emacs-rose .doc .body ol ol ol > li > b,
+.emacs-rose .doc .body ol ol ol > li > h4:first-child { color: #b2628c; }      /* i., ii.: keyword arguments (:title) */
+.emacs-rose .doc .crumbs { color: #b48d9e; }                                  /* citation: comments */
+.emacs-rose .doc .body .footnotes,
+.emacs-rose .doc .body figcaption { color: #b48d9e; }                          /* footnotes, captions: comments */
+.emacs-rose .doc a { color: #4ea4e2; }                                         /* links and footnote markers: a saturated blue (the prompt's #67b3c9, bluer and 72% saturated) */
+.emacs-rose .doc a:hover { color: #fff; }
+.emacs-rose .doc .rule { background: #3b2030; }                                /* lines: the line between windows */
+.emacs-rose .doc .body h2 { border-bottom-color: #3b2030; }
+.emacs-rose .doc .body .footnotes { border-top-color: #3b2030; }
+.emacs-rose .doc ::selection { background: #ff0041; color: #19000b; }         /* selected text: the cursor */
+.emacs-rose .doc .doc-tags a { background: #33141f; color: #e2cad8; }         /* tag boxes: a dark wine */
+.emacs-rose .doc .doc-tags a:hover { background: #3b2030; color: #fff; }      /* hover: the line colour, a step lighter */
+.emacs-rose .doc .doc-tags .doc-hash { color: #7a3a55; }                      /* the #: a quiet rose, behind the word */
+.emacs-rose .doc .doc-tags a:hover .doc-hash { color: #b48d9e; }
+.emacs-rose .doc .doc-tags a.doc-more { background: none; color: #b48d9e; }   /* "+2 more": the citation colour */
+.emacs-rose .doc .doc-tags a.doc-more:hover { background: none; color: #fff; }
+.emacs-rose .fn-pop { background: #24101b; border-color: #4a2838; color: #e6d0dd; }   /* footnote popups */
+.emacs-rose .fn-pop .fn-pop-l, .emacs-rose .fn-pop a { color: #4ea4e2; }
+.emacs-rose .fn-pop a:hover { color: #fff; }
+.emacs-rose .fn-pop::after { border-top-color: #4a2838; }
+.emacs-rose .fn-pop.fn-below::after { border-top-color: transparent; border-bottom-color: #4a2838; }
