@@ -25,7 +25,6 @@
                 Planned and see chapters are left out of the notes table and the tag counts.
      added:     the day the note went on the site, day/month/year ("23/12/2026"); the notes table's last column.
                 Leave it out if you don't know it: the cell is then empty.
-     addedTime: optional, the time of day it went on the site, 24-hour ("23:40"). Not shown anywhere yet.
      tags:      the note's tags, lowercase with hyphens, without the #. They show on the note in this order.
 
    Papers and Books sort themselves by author (then year), so an entry can go anywhere here. A volume's chapters
@@ -46,7 +45,7 @@ window.NOTES = {
     type: "paper", author: "Yasuhiro Izumikawa", year: 2013, title: "To Coerce or Reward? Theorizing Wedge Strategies in Alliance Politics",
     journal: "Security Studies", volume: "22", issue: "3", pages: "498–531", doi: "10.1080/09636412.2013.816121",
     tags: ["wedging", "alliance"],
-    added: "31/12/2026", addedTime: "23:45"
+    added: "31/12/2026"
   },
   "Mearsheimer2010_europe": {
     type: "paper", author: "John J. Mearsheimer", year: 2010, title: "Why Is Europe Peaceful Today?",
