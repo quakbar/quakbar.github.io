@@ -145,6 +145,12 @@ window.NOTES = {
     type: "chapter", in: "Keohane1986_neorealism", author: "Kenneth N. Waltz", title: "Reflections on Theory of International Politics: A Response to My Critics",
     planned: true
   },
+  "Morgenthau1948_politics": {
+    type: "book", author: "Hans J. Morgenthau", year: 1948, title: "Politics Among Nations: The Struggle for Power and Peace",
+    place: "New York", publisher: "Alfred A. Knopf",
+    tags: ["ir-theory", "realism", "balance-of-power"],
+    added: "31/12/2026"
+  },
   "Schelling1966_arms": {
     type: "book", author: "Thomas C. Schelling", year: 1966, title: "Arms and Influence",
     place: "New Haven", publisher: "Yale University Press", series: "The Henry L. Stimson Lectures",
